@@ -355,6 +355,31 @@ window.INDICE = [
       }
     ]
   },
+  
+  {
+    id: "Macchine virtuali - dualboot",
+    gruppo: "attivita",
+    categoria: "Dualboot",
+    etichetta: "Attività indefinita",
+    titolo: "Dualboot con macchine virtuali",
+    breve: "Esercitazione su dualboot e macchine virtuali",
+    approfondimento:
+      "Esercitazione su dualboot e macchine virtuali: come configurare un sistema dualboot con macchine virtuali, gestione dei permessi e delle risorse condivise.",
+    documenti: [
+      {
+        titolo: "Dualboot con macchine virtuali",
+        descrizione:
+          "Esercitazione su dualboot e macchine virtuali: come configurare un sistema dualboot con macchine virtuali, gestione dei permessi e delle risorse condivise.",
+        argomenti: [
+          "dualboot",
+          "macchine virtuali",
+          "risorse condivise"
+        ],
+        file: "attività/Dualboot_vm_linux.html",
+      }
+    ]
+  },
+
   {
     id: "attivita-gruppi",
     gruppo: "attivita",
