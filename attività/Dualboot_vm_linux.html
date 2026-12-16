@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio – Dual boot in macchina virtuale</title>
+  <link rel="stylesheet" href="../assets/documento.css">
+</head>
+<body>
+  <header class="doc-intestazione">
+    <p class="occhiello">Laboratorio · Macchine virtuali e sistemi operativi</p>
+    <h1>Dual boot in macchina virtuale</h1>
+    <p class="sottotitolo">Durata: circa 2 ore · Lavoro: a coppie · Livello: chi ha già creato almeno una VM</p>
+  </header>
+  <main>
+    <h2>Obiettivo</h2>
+    <p>Installare due distribuzioni Linux (Linux Mint e Fedora) sullo stesso disco <strong>virtuale</strong> e scegliere all'avvio quale usare.</p>
+
+    <h2>Parole chiave</h2>
+    <dl>
+      <dt><strong>Macchina virtuale (VM)</strong></dt>
+      <dd>Un computer simulato dentro il computer vero.</dd>
+      <dt><strong>ISO</strong></dt>
+      <dd>Il file che contiene il disco di installazione.</dd>
+      <dt><strong>Partizione</strong></dt>
+      <dd>Una "fetta" del disco.</dd>
+      <dt><strong>Bootloader (GRUB)</strong></dt>
+      <dd>Il menu che fa scegliere il sistema all'avvio.</dd>
+      <dt><strong>Snapshot</strong></dt>
+      <dd>Una fotografia della VM a cui poter tornare.</dd>
+    </dl>
+
+    <h2>Regole</h2>
+    <ol>
+      <li>Si lavora <strong>solo dentro la VM</strong>: non toccare il disco del PC.</li>
+      <li>Prima di confermare una partizione, rileggete cosa state facendo.</li>
+      <li>In caso di dubbio, non confermate: rileggete la scheda e confrontatevi. Se avete sbagliato dentro la VM, potete ripartire dallo snapshot o rifare la VM.</li>
+    </ol>
+
+    <h2>Prima di iniziare</h2>
+    <ol>
+      <li>Controllate che VirtualBox sia installato. Se manca, chiedete a chi sorveglia il laboratorio di avvisare il tecnico.</li>
+      <li>Scaricate le ISO di Linux Mint e Fedora Workstation dai link in fondo (sono file grandi: avviate subito il download).</li>
+      <li>Le schermate possono essere un po' diverse da quelle descritte: leggete bene prima di confermare.</li>
+    </ol>
+
+    <h2>Fase 1: creare la VM (15 min)</h2>
+    <ol>
+      <li>In VirtualBox scegliete <strong>Nuova</strong>, tipo Linux, 64 bit.</li>
+      <li>Assegnate 4-8 GB di RAM, 2-4 CPU e un disco dinamico da <strong>60 GB</strong>.</li>
+      <li>In <em>Impostazioni &gt; Sistema</em> attivate <strong>EFI</strong>.</li>
+      <li>Inserite l'ISO di Linux Mint e avviate.</li>
+    </ol>
+
+    <h2>Fase 2: installare Linux Mint (35 min)</h2>
+    <ol>
+      <li>Avviate <strong>Install Linux Mint</strong>.</li>
+      <li>Come tipo di installazione scegliete <strong>Altro</strong> (partizionamento manuale).</li>
+      <li>Create una nuova tabella delle partizioni sul disco virtuale.</li>
+      <li>Create una partizione <strong>EFI</strong> da circa 500 MB.</li>
+      <li>Create una partizione <strong>ext4</strong> da circa 30 GB con punto di mount <code>/</code>.</li>
+      <li><strong>Lasciate libero il resto.</strong></li>
+      <li>Completate, riavviate e rimuovete l'ISO.</li>
+      <li>Spegnete e fate uno <strong>snapshot</strong> chiamato <code>solo-mint</code>.</li>
+    </ol>
+
+    <h2>Fase 3: installare Fedora (40 min)</h2>
+    <ol>
+      <li>Inserite l'ISO di Fedora Workstation e avviate.</li>
+      <li>Nell'installatore scegliete di usare lo <strong>spazio libero</strong>.</li>
+      <li>Controllate il riepilogo: la partizione di Mint <strong>non</strong> deve essere cancellata né formattata. La partizione EFI va riutilizzata senza formattarla.</li>
+      <li>Completate, riavviate e rimuovete l'ISO.</li>
+    </ol>
+
+    <h2>Fase 4: il menu di avvio (15 min)</h2>
+    <p>Riavviate. Dovreste poter scegliere tra Fedora e Mint.</p>
+    <p>Se compare <strong>solo Mint</strong>, avviatelo, aprite <code>/etc/default/grub</code>:</p>
+    <pre><code>sudo nano /etc/default/grub</code></pre>
+    <p>Aggiungete la riga <code>GRUB_DISABLE_OS_PROBER=false</code>, salvate e lanciate:</p>
+    <pre><code>sudo update-grub</code></pre>
+
+    <h2>Consegna (15 min)</h2>
+    <ol>
+      <li>Quali partizioni avete creato e a cosa servono?</li>
+      <li>Che cosa fa il bootloader?</li>
+      <li>Che differenze avete notato tra Mint e Fedora?</li>
+      <li>Che cosa è andato storto e come l'avete risolto?</li>
+    </ol>
+
+    <h2>Se avanza tempo</h2>
+    <p>Aprite il terminale in entrambi i sistemi e lanciate <code>lsblk</code> e <code>cat /etc/os-release</code>. Cosa cambia e cosa resta uguale?</p>
+
+    <h2>Link utili</h2>
+    <ul>
+      <li>VirtualBox: <a href="https://www.virtualbox.org/wiki/Downloads">https://www.virtualbox.org/wiki/Downloads</a></li>
+      <li>Linux Mint: <a href="https://linuxmint.com/download.php">https://linuxmint.com/download.php</a></li>
+      <li>Guida all'installazione di Mint: <a href="https://linuxmint-installation-guide.readthedocs.io">https://linuxmint-installation-guide.readthedocs.io</a></li>
+      <li>Fedora Workstation: <a href="https://fedoraproject.org/workstation/download/">https://fedoraproject.org/workstation/download/</a></li>
+      <li>Documentazione Fedora: <a href="https://docs.fedoraproject.org">https://docs.fedoraproject.org</a></li>
+    </ul>
+  </main>
+  <script src="../assets/barra.js"></script>
+</body>
+</html>
